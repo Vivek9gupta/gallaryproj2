@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer components{
+    .img_gallery{
+        @apply w-80 m-4 border-2 border-solid rounded-xl border-indigo-600 shadow-lg shadow-blue-500/50 brightness-70 hover:border-sky-500 hover:scale-125 hover:z-10 transition-all hover:shadow-2xl hover:brightness-125 hover:rotate-360 duration-1300;
+    }
+
+    .childdiv{
+      @apply border-t-2 border-b-2 border-indigo-600 rounded-3xl mx-20 mt-5 py-5 flex justify-center flex-wrap;
+    }
+    .footset {
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #08081e;
+      color: #254b5c;
+      font-size: 1.0rem;
+      padding-bottom: 7px;
+      text-align: center;
+      z-index: 1000;
+    }
+    .parent{
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    .footset > h4 {
+      margin-bottom: 5px;
+    }
+    .child_foot a {
+      text-decoration: none;
+      font-size: 1.3rem;   /* or use 2rem, or any size you prefer */
+      color: #254b5c;
+    }
+
+}
+
+
+    
+
+@layer utilities {
+  .animate-slide-left {
+    animation: slideLeft 3s ease-out forwards;
+  }
+  .animate-slide-right {
+    animation: slideRight 3s ease-out forwards;
+  }
+  .animate-zoom-center {
+    /* Adding a slight delay (0.3s) so it appears just as the text finishes sliding */
+    animation: zoomCenter 3s ease-out 1.2s both; 
+  }
+
+  /* Keyframes for the animations */
+  @keyframes slideLeft {
+    from { transform: translateX(-100vw); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  
+  @keyframes slideRight {
+    from { transform: translateX(100vw); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  
+  @keyframes zoomCenter {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+}
+
